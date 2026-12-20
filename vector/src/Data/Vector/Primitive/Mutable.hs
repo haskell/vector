@@ -3,6 +3,10 @@
 {-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE ScopedTypeVariables #-}
+-- Since this module mostly wraps and inlines functions that are already
+-- compiled with O2 (the package's default) it can be compiled with
+-- O1 without affecting performance.
+{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Primitive.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -670,6 +674,7 @@ ifoldrM' = G.ifoldrM'
 
 -- | Unsafe functions are defined in "Data.Vector.Primitive.Mutable.Unsafe"
 unsafeCoerceMVector :: Coercible a b => MVector s a -> MVector s b
+{-# INLINE unsafeCoerceMVector #-}
 unsafeCoerceMVector = U.unsafeCoerceMVector
 {-# DEPRECATED unsafeCoerceMVector "Use 'Data.Vector.Primitive.Mutable.Unsafe.unsafeCoerceMVector'" #-}
 

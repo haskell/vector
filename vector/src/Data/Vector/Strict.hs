@@ -7,6 +7,10 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
+-- Since this module mostly wraps and inlines functions that are already
+-- compiled with O2 (the package's default) it can be compiled with
+-- O1 without affecting performance.
+{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Strict
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -202,11 +206,13 @@ import Prelude
 
 -- | /O(1)/ Convert strict array to lazy array
 toLazy :: Vector a -> V.Vector a
+{-# INLINE toLazy #-}
 toLazy (UnsafeVector v) = v
 
 -- | /O(n)/ Convert lazy array to strict array. This function reduces
 -- each element of vector to WHNF.
 fromLazy :: V.Vector a -> Vector a
+{-# INLINE fromLazy #-}
 fromLazy vec = liftRnf (`seq` ()) v `seq` v where v = UnsafeVector vec
 
 
@@ -2315,6 +2321,7 @@ fromListN = G.fromListN
 --
 -- @since NEXT_VERSION
 generateA :: (Applicative f) => Int -> (Int -> f a) -> f (Vector a)
+{-# INLINE generateA #-}
 generateA = G.generateA
 
 -- | Execute the applicative action the given number of times and store the

@@ -6,6 +6,10 @@
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE PatternSynonyms #-}
+-- Since this module mostly wraps and inlines functions that are already
+-- compiled with O2 (the package's default) it can be compiled with
+-- O1 without affecting performance.
+{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Primitive
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -1764,6 +1768,7 @@ fromListN = G.fromListN
 --
 -- @since NEXT_VERSION
 generateA :: (Applicative f, Prim a) => Int -> (Int -> f a) -> f (Vector a)
+{-# INLINE generateA #-}
 generateA = G.generateA
 
 -- | Execute the applicative action the given number of times and store the
@@ -1911,6 +1916,7 @@ copy = G.copy
 
 -- | Unsafe functions are defined in "Data.Vector.Primitive.Unsafe"
 unsafeCoerceVector :: Coercible a b => Vector a -> Vector b
+{-# INLINE unsafeCoerceVector #-}
 unsafeCoerceVector = U.unsafeCoerceVector
 {-# DEPRECATED unsafeCoerceVector "Use 'Data.Vector.Primitive.Unsafe.unsafeCoerceVector'" #-}
 

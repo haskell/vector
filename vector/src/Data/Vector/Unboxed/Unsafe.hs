@@ -37,13 +37,19 @@ module Data.Vector.Unboxed.Unsafe (
   DoNotUnboxLazy(..), DoNotUnboxNormalForm(..), DoNotUnboxStrict(..)
 ) where
 
-import qualified Data.Vector.Generic         as G
-import qualified Data.Vector.Generic.Mutable as M
-import qualified Data.Vector                 as B
-import qualified Data.Vector.Strict          as S
-import qualified Data.Vector.Storable        as St
-
-import qualified Data.Vector.Primitive as P
+import qualified Data.Vector.Generic                  as G
+import qualified Data.Vector.Generic.Mutable.Base     as M
+import qualified Data.Vector.Fusion.Bundle            as Bundle
+import qualified Data.Vector.Unsafe                   as B
+import qualified Data.Vector.Mutable.Unsafe           as B
+import qualified Data.Vector.Strict.Unsafe            as S
+import qualified Data.Vector.Strict.Mutable.Unsafe    as S
+import qualified Data.Vector.Storable.Unsafe          as St
+import qualified Data.Vector.Storable.Mutable.Unsafe  as St
+import qualified Foreign.Storable                     as St (Storable)
+import qualified Data.Vector.Primitive.Unsafe         as P
+import qualified Data.Vector.Primitive.Mutable.Unsafe as P
+import qualified Data.Primitive                       as P (Prim)
 
 import Control.Applicative (Const(..))
 
@@ -59,8 +65,10 @@ import Data.Int  ( Int8, Int16, Int32, Int64 )
 import Data.Complex
 import Data.Monoid (Dual(..),Sum(..),Product(..),All(..),Any(..))
 import Data.Monoid (Alt(..))
-import Data.Semigroup (Min(..),Max(..),First(..),Last(..),WrappedMonoid(..),Arg(..))
+import Data.Semigroup (Semigroup(..),Min(..),Max(..),First(..),Last(..),WrappedMonoid(..),Arg(..))
 import Data.Data     ( Data(..) )
+import Text.Read     ( Read(..), readListPrecDefault )
+import qualified GHC.Exts as Exts ( IsList(..) )
 import GHC.Exts      ( Down(..) )
 import GHC.Generics
 import Data.Coerce
@@ -95,6 +103,58 @@ instance (Data a, Unbox a) => Data (Vector a) where
   gunfold      = G.gunfold
   dataTypeOf _ = G.mkVecType "Data.Vector.Unboxed.Vector"
   dataCast1    = G.dataCast
+
+-- See http://trac.haskell.org/vector/ticket/12
+instance (Unbox a, Eq a) => Eq (Vector a) where
+  {-# INLINE (==) #-}
+  xs == ys = Bundle.eq (G.stream xs) (G.stream ys)
+
+-- See http://trac.haskell.org/vector/ticket/12
+instance (Unbox a, Ord a) => Ord (Vector a) where
+  {-# INLINE compare #-}
+  compare xs ys = Bundle.cmp (G.stream xs) (G.stream ys)
+
+  {-# INLINE (<) #-}
+  xs < ys = Bundle.cmp (G.stream xs) (G.stream ys) == LT
+
+  {-# INLINE (<=) #-}
+  xs <= ys = Bundle.cmp (G.stream xs) (G.stream ys) /= GT
+
+  {-# INLINE (>) #-}
+  xs > ys = Bundle.cmp (G.stream xs) (G.stream ys) == GT
+
+  {-# INLINE (>=) #-}
+  xs >= ys = Bundle.cmp (G.stream xs) (G.stream ys) /= LT
+
+instance Unbox a => Semigroup (Vector a) where
+  {-# INLINE (<>) #-}
+  (<>) = (G.++)
+
+  {-# INLINE sconcat #-}
+  sconcat = G.concatNE
+
+instance Unbox a => Monoid (Vector a) where
+  {-# INLINE mempty #-}
+  mempty = G.empty
+
+  {-# INLINE mappend #-}
+  mappend = (<>)
+
+  {-# INLINE mconcat #-}
+  mconcat = G.concat
+
+instance (Show a, Unbox a) => Show (Vector a) where
+  showsPrec = G.showsPrec
+
+instance (Read a, Unbox a) => Read (Vector a) where
+  readPrec = G.readPrec
+  readListPrec = readListPrecDefault
+
+instance (Unbox e) => Exts.IsList (Vector e) where
+  type Item (Vector e) = e
+  fromList = G.fromList
+  fromListN = G.fromListN
+  toList = G.toList
 
 -- ----
 -- Unit

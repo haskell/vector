@@ -28,7 +28,7 @@ module Data.Vector.Storable.Mutable.Unsafe
 
 import Control.DeepSeq (NFData(rnf), NFData1(liftRnf))
 
-import qualified Data.Vector.Generic.Mutable as G
+import qualified Data.Vector.Generic.Mutable.Base as G
 import Data.Vector.Storable.Internal
 
 import Foreign.Storable

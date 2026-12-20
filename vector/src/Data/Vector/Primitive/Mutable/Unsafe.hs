@@ -18,7 +18,7 @@ module Data.Vector.Primitive.Mutable.Unsafe
   , unsafeCast
   ) where
 
-import qualified Data.Vector.Generic.Mutable as MG
+import qualified Data.Vector.Generic.Mutable.Base as MG
 import           Data.Primitive.ByteArray
 import           Data.Primitive ( Prim, sizeOf )
 import           Data.Word ( Word8 )

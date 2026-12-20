@@ -5,6 +5,10 @@
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE PatternSynonyms #-}
+-- Since this module mostly wraps and inlines functions that are already
+-- compiled with O2 (the package's default) it can be compiled with
+-- O1 without affecting performance.
+{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Storable.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2009-2010
@@ -690,6 +694,7 @@ unsafeCast = U.unsafeCast
 
 -- | Unsafe functions are defined in "Data.Vector.Storable.Mutable.Unsafe"
 unsafeCoerceMVector :: Coercible a b => MVector s a -> MVector s b
+{-# INLINE unsafeCoerceMVector #-}
 unsafeCoerceMVector = U.unsafeCoerceMVector
 {-# DEPRECATED unsafeCoerceMVector "Use 'Data.Vector.Storable.Unsafe.unsafeCoerceMVector'" #-}
 

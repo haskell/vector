@@ -7,6 +7,10 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE PatternSynonyms #-}
+-- Since this module mostly wraps and inlines functions that are already
+-- compiled with O2 (the package's default) it can be compiled with
+-- O1 without affecting performance.
+{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Strict.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -106,6 +110,7 @@ toLazy (UnsafeMVector vec) = vec
 -- vector. Vectors will share mutable buffer. This function evaluates
 -- vector elements to WHNF.
 fromLazy :: PrimMonad m => MV.MVector (PrimState m) a -> m (MVector (PrimState m) a)
+{-# INLINE fromLazy #-}
 fromLazy mvec = stToPrim $ do
   G.foldM' (\_ !_ -> return ()) () mvec
   return $ UnsafeMVector mvec
