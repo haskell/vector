@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PatternSynonyms #-}
--- Since this module mostly wraps and inlines functions that are already
--- compiled with O2 (the package's default) it can be compiled with
--- O1 without affecting performance.
-{-# OPTIONS_GHC -O1 -fmax-simplifier-iterations=1 #-}
 -- |
 -- Module      : Data.Vector.Unboxed.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2009-2010
