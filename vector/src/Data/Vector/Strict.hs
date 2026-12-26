@@ -202,13 +202,11 @@ import Prelude
 
 -- | /O(1)/ Convert strict array to lazy array
 toLazy :: Vector a -> V.Vector a
-{-# INLINE toLazy #-}
 toLazy (UnsafeVector v) = v
 
 -- | /O(n)/ Convert lazy array to strict array. This function reduces
 -- each element of vector to WHNF.
 fromLazy :: V.Vector a -> Vector a
-{-# INLINE fromLazy #-}
 fromLazy vec = liftRnf (`seq` ()) v `seq` v where v = UnsafeVector vec
 
 
