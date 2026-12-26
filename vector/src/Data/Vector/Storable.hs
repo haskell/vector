@@ -1751,6 +1751,7 @@ eqBy = G.eqBy
 --
 -- @since 0.12.2.0
 cmpBy :: (Storable a, Storable b) => (a -> b -> Ordering) -> Vector a -> Vector b -> Ordering
+{-# INLINE cmpBy #-}
 cmpBy = G.cmpBy
 
 -- Conversions - Lists
@@ -1804,6 +1805,7 @@ fromListN = G.fromListN
 --
 -- @since NEXT_VERSION
 generateA :: (Applicative f, Storable a) => Int -> (Int -> f a) -> f (Vector a)
+{-# INLINE generateA #-}
 generateA = G.generateA
 
 -- | Execute the applicative action the given number of times and store the
@@ -1955,6 +1957,7 @@ copy = G.copy
 
 -- | Unsafe functions are defined in "Data.Vector.Storable.Unsafe"
 unsafeCoerceVector :: Coercible a b => Vector a -> Vector b
+{-# INLINE unsafeCoerceVector #-}
 unsafeCoerceVector = U.unsafeCoerceVector
 {-# DEPRECATED unsafeCoerceVector "Use 'Data.Vector.Storable.Unsafe.unsafeCoerceVector'" #-}
 

@@ -19,8 +19,8 @@ module Data.Vector.Strict.Mutable.Unsafe
   ) where
 
 import           Data.Coerce
-import qualified Data.Vector.Generic.Mutable as G
-import qualified Data.Vector.Mutable as MV
+import qualified Data.Vector.Generic.Mutable.Base as G
+import qualified Data.Vector.Mutable.Unsafe as MV
 
 import Prelude ( Monad(..), return )
 

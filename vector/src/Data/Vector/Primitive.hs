@@ -1764,6 +1764,7 @@ fromListN = G.fromListN
 --
 -- @since NEXT_VERSION
 generateA :: (Applicative f, Prim a) => Int -> (Int -> f a) -> f (Vector a)
+{-# INLINE generateA #-}
 generateA = G.generateA
 
 -- | Execute the applicative action the given number of times and store the
@@ -1911,6 +1912,7 @@ copy = G.copy
 
 -- | Unsafe functions are defined in "Data.Vector.Primitive.Unsafe"
 unsafeCoerceVector :: Coercible a b => Vector a -> Vector b
+{-# INLINE unsafeCoerceVector #-}
 unsafeCoerceVector = U.unsafeCoerceVector
 {-# DEPRECATED unsafeCoerceVector "Use 'Data.Vector.Primitive.Unsafe.unsafeCoerceVector'" #-}
 

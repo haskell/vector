@@ -690,6 +690,7 @@ unsafeCast = U.unsafeCast
 
 -- | Unsafe functions are defined in "Data.Vector.Storable.Mutable.Unsafe"
 unsafeCoerceMVector :: Coercible a b => MVector s a -> MVector s b
+{-# INLINE unsafeCoerceMVector #-}
 unsafeCoerceMVector = U.unsafeCoerceMVector
 {-# DEPRECATED unsafeCoerceMVector "Use 'Data.Vector.Storable.Unsafe.unsafeCoerceMVector'" #-}
 

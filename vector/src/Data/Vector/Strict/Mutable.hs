@@ -106,6 +106,7 @@ toLazy (UnsafeMVector vec) = vec
 -- vector. Vectors will share mutable buffer. This function evaluates
 -- vector elements to WHNF.
 fromLazy :: PrimMonad m => MV.MVector (PrimState m) a -> m (MVector (PrimState m) a)
+{-# INLINE fromLazy #-}
 fromLazy mvec = stToPrim $ do
   G.foldM' (\_ !_ -> return ()) () mvec
   return $ UnsafeMVector mvec

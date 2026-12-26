@@ -670,6 +670,7 @@ ifoldrM' = G.ifoldrM'
 
 -- | Unsafe functions are defined in "Data.Vector.Primitive.Mutable.Unsafe"
 unsafeCoerceMVector :: Coercible a b => MVector s a -> MVector s b
+{-# INLINE unsafeCoerceMVector #-}
 unsafeCoerceMVector = U.unsafeCoerceMVector
 {-# DEPRECATED unsafeCoerceMVector "Use 'Data.Vector.Primitive.Mutable.Unsafe.unsafeCoerceMVector'" #-}
 
